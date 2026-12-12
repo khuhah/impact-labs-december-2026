@@ -1,0 +1,13 @@
+measure,all_reports_as_submitted,excluding_reports_held_for_review
+total_households,29314,24668
+total_individuals,293739,66948
+age_0_17,25617,22295
+age_18_64,38014,32163
+age_65_plus,14086,12490
+veterans,2209,1938
+eth_black,16379,14222
+eth_hispanic,31470,27433
+eth_white,25112,21821
+eth_asian,1649,1423
+eth_other,2253,2041
+meals_served,53813,23886
