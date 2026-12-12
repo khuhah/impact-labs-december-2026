@@ -14,12 +14,13 @@ The **Programs Manager** at Montgomery County Food Bank. Each month they get abo
 
 ## What it does
 
-It reads the CSV exports staff already have and writes five files to `output/`:
+It reads the CSV exports staff already have and writes these files to `output/`:
 
 | File | What it is | Who uses it |
 |---|---|---|
 | `summary.html` | One page to read or print: every flag, who's missing, totals, ZIP counts | Programs Manager |
 | `flags.csv` | One row per problem: level, report, partner, why, suggested fix, and an empty `staff_decision` column | Programs staff, to work through and record decisions |
+| `followup_tracker.csv` | One row per report owed: status (on time, late, missing, needs a fix), how many times staff have contacted them, the next step, and a draft email for staff to approve | Programs Facilitator, who does the follow-up |
 | `missing_reports.csv` | Partners who owed a report and didn't send one, with a draft reminder text and empty `approved_by` / `sent_on` columns | Programs Facilitator, who sends the reminders after approving them |
 | `leadership_totals.csv` | Totals as submitted and totals with the "fix before totals" reports held back | Senior Manager of Programs, for the report due on the 8th |
 | `unique_people_by_zip.csv` | From de-identified Link2Feed visits: visits, different people, and estimated household members per ZIP, for November and Sep to Nov | Houston ZIP-level file |
@@ -61,6 +62,18 @@ It prints each problem in plain words and saves `output/upload_check.csv`. Staff
 
 Staff who use Claude can also open this folder in Claude and ask: "Run the partner report checker on this month's exports and walk me through the flags."
 
+### Follow-up tracker
+
+The tracker works like a small CRM for monthly reports. Staff keep `followup_log.csv` (date, partner, report kind, channel, who, outcome, notes) and add one line each time they contact a partner. The checker reads the log but never edits it. On the next run:
+
+- Missing, no contact yet: first reminder email drafted.
+- Missing, one contact: second reminder drafted.
+- Missing, two or more contacts: "Call the partner."
+- Report with "fix before totals" flags: an email drafted that lists the exact numbers to confirm.
+- Outcome logged as "resolved", "report received", "confirmed" or "no distribution": marked Done.
+
+Nothing is sent. The log in this repo has four sample rows, marked as samples, so the demo shows a second reminder, a call and a resolved case.
+
 ## What's real and what's faked
 
 **Works today:**
@@ -68,11 +81,13 @@ Staff who use Claude can also open this folder in Claude and ask: "Run the partn
 - All the checks above run on the sample November files and produce the five output files.
 - Unique people by ZIP from de-identified visits, including filling a blank ZIP from the same person's other visits and keeping anonymous visits separate.
 - A privacy gate: if any input file has a column that looks like a name, address, phone, date of birth or benefits field, the checker stops before reading it.
+- A follow-up tracker with a status for every partner that owed a report, an email draft for each partner that needs follow-up, and escalation from the staff follow-up log.
 - Reminder drafts for every missing partner (Link2Feed partners are marked "pull from Link2Feed" instead).
 
 **Faked or stubbed for the demo:**
 
 - All data is the invented sample data in `../data/`. No real partner or neighbor data was used.
+- `followup_log.csv` has four sample staff entries for the demo.
 - Reminders are drafts in a spreadsheet. Nothing is sent; staff copy them into text or email after approving.
 - "Usual size" uses `families_per_week` from the partner list, since there's no earlier month of reports in the sample. With real history it would compare to last month.
 - The unique-people count only covers Link2Feed partners, because only they record a person code. Form and paper partners still report visits.

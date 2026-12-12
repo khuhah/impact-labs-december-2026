@@ -1,0 +1,5 @@
+date,partner_id,report_kind,channel,contacted_by,outcome,notes
+2026-12-04,P-010,Pantry,email,Programs Facilitator (sample entry),no reply,Sample row for the demo
+2026-12-04,P-081,Pantry,text,Programs Facilitator (sample entry),no reply,Sample row for the demo
+2026-12-07,P-081,Pantry,email,Programs Facilitator (sample entry),no reply,Sample row for the demo
+2026-12-08,P-051,Pantry,phone,Programs Manager (sample entry),resolved,Sample: partner confirmed R30151 was a re-submission; keep R30150

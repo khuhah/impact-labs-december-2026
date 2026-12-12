@@ -1,0 +1,184 @@
+partner_id,partner_type,report_kind,how_they_report,status,report_ids,submitted_on,days_late,open_flags,times_contacted,last_contact,next_step,draft_email_subject,draft_email_body
+P-010,Church pantry,Pantry,Airtable form,Missing,,,0,0,1,2026-12-04 email: no reply,Send second reminder (draft ready),Second reminder: November pantry report for P-010,"Hello,
+
+We haven't received your November pantry report yet (partner P-010). It was due on 2026-12-03. We know things are busy; this is our second note since 2026-12-04. Could you submit it this week? If you didn't distribute in November, just reply and let us know so we can close it out.
+
+Thank you for everything you do,
+Montgomery County Food Bank Programs Team"
+P-061,School pantry,School,Airtable form,Missing,,,0,0,0,,Send first reminder (draft ready),Reminder: November school report for P-061,"Hello,
+
+We haven't received your November school report yet (partner P-061). It was due on 2026-12-03. Could you submit it this week? If you didn't distribute in November, just reply and let us know so we can close it out.
+
+Thank you for everything you do,
+Montgomery County Food Bank Programs Team"
+P-081,Shelter or residential program,Pantry,Airtable form,Missing,,,0,0,2,2026-12-07 email: no reply,Call the partner (2 reminders already logged),,
+P-014,Church pantry,Pantry,Airtable form,"Reported, needs a fix",R30113,2026-12-03,0,1,0,,Confirm numbers with partner (draft ready),Quick check on your November report (R30113),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - Extra zeros in people served: People served is 189,400, but the age groups add to 1,894. That is exactly 100 times larger, which looks like extra zeros typed.
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-030,Church pantry,Pantry,Airtable form,"Reported, needs a fix",R30129,2026-12-04,1,1,0,,Confirm numbers with partner (draft ready),Quick check on your November report (R30129),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - Households and people swapped: Households (1,488) is more than people (536), and the age groups add to 1,488, which matches the households number. The two boxes look swapped.
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-046,Community pantry,Pantry,Airtable form,"Reported, needs a fix",R30145,2026-12-01,0,1,0,,Confirm numbers with partner (draft ready),Quick check on your November report (R30145),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - ZIP totals don't match: People by ZIP add to 516 but the report says 320 people (+196). The Houston ZIP file would be off.
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-049,Community pantry,Pantry,Airtable form,"Reported, needs a fix",R30148,2026-12-03,0,1,0,,Confirm numbers with partner (draft ready),Quick check on your November report (R30148),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - Age groups don't add up: The age groups add to 1,706 but people served is 1,219 (+487). The largest group is age_18_64 at 1,123.
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-060,School pantry,School,Airtable form,"Reported, needs a fix",R30160,2026-12-04,1,1,0,,Confirm numbers with partner (draft ready),Quick check on your November report (R30160),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - Extra zeros in people served: People served is 31,100, but the age groups add to 311. That is exactly 100 times larger, which looks like extra zeros typed.
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-063,School pantry,School,Airtable form,"Reported, needs a fix",R30162,2026-12-02,0,1,0,,Confirm numbers with partner (draft ready),Quick check on your November report (R30162),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - Households and people swapped: Households (722) is more than people (247), and the age groups add to 722, which matches the households number. The two boxes look swapped.
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-086,Meal site,Pantry,Airtable form,"Reported, needs a fix",R30181,2026-12-03,0,1,0,,Confirm numbers with partner (draft ready),Quick check on your November report (R30181),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - ZIP totals don't match: People by ZIP add to 4,299 but the report says 2,388 people (+1,911). The Houston ZIP file would be off.
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-091,Mobile market host,Mobile market,Airtable form,"Reported, needs a fix",R30186,2026-12-03,0,1,0,,Confirm numbers with partner (draft ready),Quick check on your November report (R30186),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - Age groups don't add up: The age groups add to 1,258 but people served is 899 (+359). The largest group is age_18_64 at 810.
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-055,School pantry,School,Airtable form,"Reported, check with partner",R30155,2026-12-07,4,1,0,,Optional: confirm with partner (draft ready),Quick check on your November report (R30155),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - ZIP outside service area: 12 people listed under 77339, which is not one of the 21 service-area ZIP codes. Could be a typo or a neighbor from outside the county.
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-058,School pantry,School,Airtable form,"Reported, check with partner",R30158,2026-12-04,1,2,0,,Optional: confirm with partner (draft ready),Quick check on your November report (R30158),"Hello,
+
+Thank you for sending your November report. A few numbers didn't line up, and we want to get them right before totals go out:
+
+  - Blank fields: These fields were left blank: veterans, eth_asian.
+  - Ethnicity doesn't add up: The five ethnicity groups add to 211 but people served is 219 (-8).
+
+Could you reply with the correct numbers, or tell us if what you sent is right? Thank you!
+
+Montgomery County Food Bank Programs Team"
+P-051,Community pantry,Pantry,Airtable form,"Reported, needs a fix",R30150 R30151,2026-12-01,0,1,1,2026-12-08 phone: resolved,Done (resolved),,
+P-002,Church pantry,Pantry,Airtable form,Reported late,R30102,2026-12-04,1,0,0,,Done,,
+P-006,Church pantry,Pantry,Airtable form,Reported late,R30106,2026-12-04,1,0,0,,Done,,
+P-007,Church pantry,Pantry,Airtable form,Reported late,R30107,2026-12-06,3,0,0,,Done,,
+P-015,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported late,R30114,2026-12-04,1,0,0,,Done,,
+P-019,Church pantry,Pantry,Airtable form,Reported late,R30118,2026-12-06,3,0,0,,Done,,
+P-022,Church pantry,Pantry,Airtable form,Reported late,R30121,2026-12-07,4,0,0,,Done,,
+P-027,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported late,R30126,2026-12-04,1,0,0,,Done,,
+P-028,Church pantry,Pantry,Airtable form,Reported late,R30127,2026-12-05,2,0,0,,Done,,
+P-029,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported late,R30128,2026-12-04,1,0,0,,Done,,
+P-033,Church pantry,Pantry,Airtable form,Reported late,R30132,2026-12-04,1,0,0,,Done,,
+P-035,Church pantry,Pantry,Airtable form,Reported late,R30134,2026-12-08,5,0,0,,Done,,
+P-038,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported late,R30137,2026-12-08,5,0,0,,Done,,
+P-041,Community pantry,Pantry,Link2Feed (MCFB pulls it),Reported late,R30140,2026-12-04,1,0,0,,Done,,
+P-043,Community pantry,Pantry,Airtable form,Reported late,R30142,2026-12-04,1,0,0,,Done,,
+P-044,Community pantry,Pantry,Airtable form,Reported late,R30143,2026-12-06,3,0,0,,Done,,
+P-047,Community pantry,Pantry,Airtable form,Reported late,R30146,2026-12-09,6,0,0,,Done,,
+P-050,Community pantry,Pantry,Link2Feed (MCFB pulls it),Reported late,R30149,2026-12-04,1,0,0,,Done,,
+P-053,School pantry,School,Airtable form,Reported late,R30153,2026-12-07,4,0,0,,Done,,
+P-054,School pantry,School,Airtable form,Reported late,R30154,2026-12-09,6,0,0,,Done,,
+P-059,School pantry,School,Airtable form,Reported late,R30159,2026-12-05,2,0,0,,Done,,
+P-064,School pantry,School,Airtable form,Reported late,R30163,2026-12-04,1,0,0,,Done,,
+P-065,School pantry,School,Airtable form,Reported late,R30164,2026-12-07,4,0,0,,Done,,
+P-067,School pantry,School,Airtable form,Reported late,R30166,2026-12-09,6,0,0,,Done,,
+P-070,School pantry,School,Airtable form,Reported late,R30169,2026-12-05,2,0,0,,Done,,
+P-071,School pantry,School,Airtable form,Reported late,R30170,2026-12-07,4,0,0,,Done,,
+P-074,Senior housing site,Pantry,"Airtable form, filled by MCFB staff",Reported late,R30173,2026-12-04,1,0,0,,Done,,
+P-076,Senior housing site,Pantry,"Airtable form, filled by MCFB staff",Reported late,R30175,2026-12-06,3,0,0,,Done,,
+P-079,Shelter or residential program,Pantry,Airtable form,Reported late,R30177,2026-12-06,3,0,0,,Done,,
+P-084,Meal site,Pantry,Airtable form,Reported late,R30179,2026-12-06,3,0,0,,Done,,
+P-088,Meal site,Pantry,Airtable form,Reported late,R30183,2026-12-04,1,0,0,,Done,,
+P-089,Mobile market host,Mobile market,Airtable form,Reported late,R30184,2026-12-09,6,0,0,,Done,,
+P-001,Church pantry,Pantry,Airtable form,Reported on time,R30101,2026-12-03,0,0,0,,Done,,
+P-003,Church pantry,Pantry,Airtable form,Reported on time,R30103,2026-12-03,0,0,0,,Done,,
+P-004,Church pantry,Pantry,Airtable form,Reported on time,R30104,2026-12-03,0,0,0,,Done,,
+P-005,Church pantry,Pantry,Airtable form,Reported on time,R30105,2026-12-02,0,0,0,,Done,,
+P-008,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30108,2026-12-02,0,0,0,,Done,,
+P-009,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30109,2026-12-02,0,0,0,,Done,,
+P-011,Church pantry,Pantry,Airtable form,Reported on time,R30110,2026-12-03,0,0,0,,Done,,
+P-012,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30111,2026-12-03,0,0,0,,Done,,
+P-013,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30112,2026-12-02,0,0,0,,Done,,
+P-016,Church pantry,Pantry,Airtable form,Reported on time,R30115,2026-12-02,0,0,0,,Done,,
+P-017,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30116,2026-12-03,0,0,0,,Done,,
+P-018,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30117,2026-12-03,0,0,0,,Done,,
+P-020,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30119,2026-12-02,0,0,0,,Done,,
+P-021,Church pantry,Pantry,Airtable form,Reported on time,R30120,2026-12-01,0,0,0,,Done,,
+P-023,Church pantry,Pantry,Airtable form,Reported on time,R30122,2026-12-03,0,0,0,,Done,,
+P-024,Church pantry,Pantry,Airtable form,Reported on time,R30123,2026-12-01,0,0,0,,Done,,
+P-025,Church pantry,Pantry,Airtable form,Reported on time,R30124,2026-12-03,0,0,0,,Done,,
+P-026,Church pantry,Pantry,Airtable form,Reported on time,R30125,2026-12-01,0,0,0,,Done,,
+P-031,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30130,2026-12-03,0,0,0,,Done,,
+P-032,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30131,2026-12-02,0,0,0,,Done,,
+P-034,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30133,2026-12-03,0,0,0,,Done,,
+P-036,Church pantry,Pantry,Airtable form,Reported on time,R30135,2026-12-02,0,0,0,,Done,,
+P-037,Church pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30136,2026-12-03,0,0,0,,Done,,
+P-039,Community pantry,Pantry,Airtable form,Reported on time,R30138,2026-12-02,0,0,0,,Done,,
+P-040,Community pantry,Pantry,Airtable form,Reported on time,R30139,2026-12-02,0,0,0,,Done,,
+P-042,Community pantry,Pantry,Airtable form,Reported on time,R30141,2026-12-01,0,0,0,,Done,,
+P-045,Community pantry,Pantry,Airtable form,Reported on time,R30144,2026-12-03,0,0,0,,Done,,
+P-048,Community pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30147,2026-12-03,0,0,0,,Done,,
+P-052,Community pantry,Pantry,Link2Feed (MCFB pulls it),Reported on time,R30152,2026-12-03,0,0,0,,Done,,
+P-056,School pantry,School,Airtable form,Reported on time,R30156,2026-12-01,0,0,0,,Done,,
+P-057,School pantry,School,Airtable form,Reported on time,R30157,2026-12-03,0,0,0,,Done,,
+P-062,School pantry,School,Airtable form,Reported on time,R30161,2026-12-03,0,0,0,,Done,,
+P-066,School pantry,School,Airtable form,Reported on time,R30165,2026-12-02,0,0,0,,Done,,
+P-068,School pantry,School,Airtable form,Reported on time,R30167,2026-12-02,0,0,0,,Done,,
+P-069,School pantry,School,Airtable form,Reported on time,R30168,2026-12-02,0,0,0,,Done,,
+P-072,School pantry,School,Airtable form,Reported on time,R30171,2026-12-02,0,0,0,,Done,,
+P-073,Senior housing site,Pantry,"Airtable form, filled by MCFB staff",Reported on time,R30172,2026-12-03,0,0,0,,Done,,
+P-075,Senior housing site,Pantry,"Airtable form, filled by MCFB staff",Reported on time,R30174,2026-12-01,0,0,0,,Done,,
+P-077,Senior housing site,Pantry,"Airtable form, filled by MCFB staff",Reported on time,R30176,2026-12-03,0,0,0,,Done,,
+P-080,Shelter or residential program,Pantry,Airtable form,Reported on time,R30178,2026-12-01,0,0,0,,Done,,
+P-085,Meal site,Pantry,Airtable form,Reported on time,R30180,2026-12-02,0,0,0,,Done,,
+P-087,Meal site,Pantry,Airtable form,Reported on time,R30182,2026-12-03,0,0,0,,Done,,
+P-090,Mobile market host,Mobile market,Airtable form,Reported on time,R30185,2026-12-01,0,0,0,,Done,,
+P-092,Mobile market host,Mobile market,Airtable form,Reported on time,R30187,2026-12-02,0,0,0,,Done,,
+P-093,Mobile market host,Mobile market,Airtable form,Reported on time,R30188,2026-12-03,0,0,0,,Done,,
+P-094,Mobile market host,Mobile market,Airtable form,Reported on time,R30189,2026-12-02,0,0,0,,Done,,
+P-095,Mobile market host,Mobile market,Airtable form,Reported on time,R30190,2026-12-01,0,0,0,,Done,,

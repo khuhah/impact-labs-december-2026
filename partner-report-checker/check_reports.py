@@ -395,6 +395,109 @@ def leadership_totals(reports, flags):
              "excluding_reports_held_for_review": clean[c]} for c in cols], held
 
 
+
+# ---------------------------------------------------------------- follow-up tracker
+
+LOG_FIELDS = ["date", "partner_id", "report_kind", "channel", "contacted_by", "outcome", "notes"]
+DONE_OUTCOMES = ("resolved", "report received", "no distribution", "confirmed")
+
+
+def read_log(path):
+    """The follow-up log is staff's own record. The checker reads it and never rewrites it."""
+    if not os.path.exists(path):
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(LOG_FIELDS)
+        return []
+    return read_csv(path)
+
+
+def followup_tracker(reports, flags, expected, partners, log, month, due):
+    by_key = defaultdict(list)
+    for r in reports:
+        by_key[(r["partner_id"], r["report_kind"])].append(r)
+    flags_by_report = defaultdict(list)
+    for f in flags:
+        flags_by_report[f["report_id"]].append(f)
+    contacts = defaultdict(list)
+    for l in sorted(log, key=lambda x: x.get("date", "")):
+        contacts[(l["partner_id"], l.get("report_kind") or "")].append(l)
+
+    mname = month_name(month)
+    rows = []
+    for e in expected:
+        key = (e["partner_id"], e["report_kind"])
+        pid, kind = key
+        p = partners.get(pid, {})
+        rs = by_key.get(key, [])
+        on_l2f = e.get("on_link2feed", "").lower() == "yes"
+        hist = contacts.get(key, []) + contacts.get((pid, ""), [])
+        hist.sort(key=lambda x: x.get("date", ""))
+        last = hist[-1] if hist else {}
+        closed = (last.get("outcome", "").strip().lower().startswith(DONE_OUTCOMES))
+
+        rflags = [f for r in rs for f in flags_by_report[r["report_id"]] if f["check"] != "Submitted late"]
+        fix = [f for f in rflags if f["severity"] == FIX]
+        chk = [f for f in rflags if f["severity"] == CHECK]
+        sub = min((r.get("submitted_on") or "" for r in rs), default="")
+        days_late = (date.fromisoformat(sub) - date.fromisoformat(due)).days if sub and sub > due else 0
+
+        subject = body = ""
+        if not rs:
+            status = "Missing"
+            if on_l2f:
+                next_step = "Pull numbers from Link2Feed (MCFB staff)"
+            elif len(hist) >= 2:
+                next_step = f"Call the partner ({len(hist)} reminders already logged)"
+            else:
+                n = len(hist) + 1
+                next_step = "Send first reminder (draft ready)" if n == 1 else "Send second reminder (draft ready)"
+                subject = f"{'Reminder' if n == 1 else 'Second reminder'}: {mname} {kind.lower()} report for {pid}"
+                body = (f"Hello,\n\nWe haven't received your {mname} {kind.lower()} report yet (partner {pid}). "
+                        f"It was due on {due}. "
+                        + (f"We know things are busy; this is our second note since {hist[-1]['date']}. "
+                           if n > 1 else "")
+                        + "Could you submit it this week? If you didn't distribute in "
+                        f"{mname}, just reply and let us know so we can close it out.\n\n"
+                        "Thank you for everything you do,\nMontgomery County Food Bank Programs Team")
+        elif fix or chk:
+            status = "Reported, needs a fix" if fix else "Reported, check with partner"
+            next_step = ("Confirm numbers with partner (draft ready)" if fix
+                         else "Optional: confirm with partner (draft ready)")
+            items = "\n".join(f"  - {f['check']}: {f['reason']}" for f in fix + chk)
+            subject = f"Quick check on your {mname} report ({', '.join(r['report_id'] for r in rs)})"
+            body = (f"Hello,\n\nThank you for sending your {mname} report. A few numbers didn't line up, "
+                    f"and we want to get them right before totals go out:\n\n{items}\n\n"
+                    "Could you reply with the correct numbers, or tell us if what you sent is right? "
+                    "Thank you!\n\nMontgomery County Food Bank Programs Team")
+        else:
+            status = "Reported late" if days_late else "Reported on time"
+            next_step = "Done"
+
+        if closed and next_step != "Done":
+            next_step = f"Done ({last.get('outcome')})"
+            subject = body = ""
+
+        rows.append({
+            "partner_id": pid,
+            "partner_type": p.get("type", ""),
+            "report_kind": kind,
+            "how_they_report": p.get("reports_monthly_by", ""),
+            "status": status,
+            "report_ids": " ".join(r["report_id"] for r in rs),
+            "submitted_on": sub,
+            "days_late": days_late,
+            "open_flags": len(rflags),
+            "times_contacted": len(hist),
+            "last_contact": f"{last.get('date', '')} {last.get('channel', '')}: {last.get('outcome', '')}".strip(" :") if last else "",
+            "next_step": next_step,
+            "draft_email_subject": subject,
+            "draft_email_body": body,
+        })
+    order = {"Missing": 0, "Reported, needs a fix": 1, "Reported, check with partner": 2,
+             "Reported late": 3, "Reported on time": 4}
+    rows.sort(key=lambda r: (r["next_step"].startswith("Done"), order[r["status"]], r["partner_id"]))
+    return rows
+
 # ---------------------------------------------------------------- writing
 
 def write_csv(path, rows, fields=None):
@@ -405,7 +508,7 @@ def write_csv(path, rows, fields=None):
         w.writerows(rows)
 
 
-def write_html(path, month, reports, flags, missing, zip_rows, zip_info, totals, held, due):
+def write_html(path, month, reports, flags, missing, zip_rows, zip_info, totals, held, due, tracker):
     e = html.escape
     sev_css = {FIX: "fix", CHECK: "check", FYI: "fyi"}
     n_fix = len(held)
@@ -434,6 +537,19 @@ def write_html(path, month, reports, flags, missing, zip_rows, zip_info, totals,
                   "Next step": m["action"], "Draft (staff approve before sending)": m["draft_reminder_for_staff_to_send"]}
                  for m in missing]
 
+    sc = Counter(t["status"] for t in tracker)
+    status_line = ", ".join(f"{v} {k.lower()}" for k, v in sorted(sc.items(), key=lambda x: -x[1]))
+    status_line = f"{len(tracker)} reports owed: " + status_line
+    todo = [t for t in tracker if not t["next_step"].startswith("Done")]
+    stcss = {"Missing": "fix", "Reported, needs a fix": "fix", "Reported, check with partner": "check"}
+    todo_html = "".join(
+        f'<div class="card"><div><span class="pill {stcss.get(t["status"], "fyi")}">{e(t["status"])}</span> '
+        f'<b>{e(t["partner_id"])}</b> · {e(t["partner_type"])} · {e(t["report_kind"])}'
+        f'{" · contacted " + str(t["times_contacted"]) + "x, last " + e(t["last_contact"]) if t["times_contacted"] else ""}</div>'
+        f'<div class="next">Next: {e(t["next_step"])}</div>'
+        + (f'<details><summary>Draft email: {e(t["draft_email_subject"])}</summary><pre>{e(t["draft_email_body"])}</pre></details>'
+           if t["draft_email_body"] else "")
+        + "</div>" for t in todo) or "<p>No follow-ups needed.</p>"
     doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <title>Partner report check, {e(month_name(month))} {e(month[:4])}</title>
 <style>
@@ -446,6 +562,7 @@ table{{border-collapse:collapse;width:100%;font-size:13.5px}} th,td{{text-align:
 th{{background:#f5f6f7;font-weight:600}}
 .pill{{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}}
 .pill.fix{{background:#fde2e1;color:#a4161a}} .pill.check{{background:#fff1cc;color:#7a5300}} .pill.fyi{{background:#e6eef7;color:#2b4a6f}}
+.card{{border:1px solid #dde1e5;border-radius:8px;padding:10px 14px;margin:8px 0}} .next{{margin-top:4px;font-weight:600}} pre{{white-space:pre-wrap;background:#f9fafb;padding:10px;border-radius:6px;font:13px/1.4 inherit}} summary{{cursor:pointer;color:#2b4a6f;margin-top:4px}}
 .note{{background:#f5f6f7;border-radius:8px;padding:10px 14px;color:#3a434c;font-size:13.5px}}
 @media print{{h2{{break-before:auto}} body{{margin:0}}}}
 </style></head><body>
@@ -465,8 +582,9 @@ th{{background:#f5f6f7;font-weight:600}}
 <table><thead><tr><th>Level</th><th>Report</th><th>Partner</th><th>Check</th><th>Why it was flagged</th><th>Suggested fix</th></tr></thead><tbody>{flag_rows}</tbody></table>
 {late_html}
 
-<h2>2. Who hasn't reported</h2>
-{table(miss_rows, list(miss_rows[0].keys()) if miss_rows else []) if miss_rows else "<p>Everyone has reported.</p>"}
+<h2>2. Follow-up board: who to contact</h2>
+<p class="note">{e(status_line)}. Drafts are not sent. A staff member reads each one, sends it from their own email or phone, and adds a line to followup_log.csv (date, partner, channel, outcome). The next run picks that up: a second reminder after one, a phone call after two, and "Done" once the outcome is resolved.</p>
+{todo_html}
 
 <h2>3. Totals for leadership (due the 8th)</h2>
 <p class="note">"Without held reports" leaves out the {n_fix} reports marked "Fix before totals" ({e(", ".join(sorted(held)))}). Once those are corrected, re-run the checker.</p>
@@ -536,6 +654,8 @@ def main():
     ap.add_argument("--visits", default="p4a_visits_deidentified.csv")
     ap.add_argument("--partners", default="shared_partners.csv")
     ap.add_argument("--zips", default="shared_zip_codes.csv")
+    ap.add_argument("--log", default=os.path.join(HERE, "followup_log.csv"),
+                    help="staff's follow-up log (date, partner, channel, outcome); read, never rewritten")
     ap.add_argument("--upload", help="check one partner's uploaded report CSV on its own")
     ap.add_argument("--upload-zip", help="that partner's people-by-ZIP CSV, if they sent one")
     a = ap.parse_args()
@@ -556,6 +676,8 @@ def main():
     missing = missing_reports(reports, expected, partners, a.month)
     zip_rows, zip_info = unique_people_by_zip(visits, service_zips, zip_towns, a.month)
     totals, held = leadership_totals(reports, flags)
+    log = read_log(a.log)
+    tracker = followup_tracker(reports, flags, expected, partners, log, a.month, a.due)
 
     os.makedirs(a.out, exist_ok=True)
     write_csv(os.path.join(a.out, "flags.csv"), flags,
@@ -566,12 +688,14 @@ def main():
                "how_they_report", "action", "draft_reminder_for_staff_to_send", "approved_by", "sent_on"])
     write_csv(os.path.join(a.out, "unique_people_by_zip.csv"), zip_rows)
     write_csv(os.path.join(a.out, "leadership_totals.csv"), totals)
+    write_csv(os.path.join(a.out, "followup_tracker.csv"), tracker)
     write_html(os.path.join(a.out, "summary.html"), a.month, reports, flags, missing,
-               zip_rows, zip_info, totals, held, a.due)
+               zip_rows, zip_info, totals, held, a.due, tracker)
 
     print(f"Checked {len(reports)} reports for {a.month}.")
     print(f"  {len(held)} to fix before totals, {len(flags)} flags in all -> output/flags.csv")
     print(f"  {len(missing)} reports not received -> output/missing_reports.csv")
+    print(f"  {sum(1 for t in tracker if not t['next_step'].startswith('Done'))} partners to follow up, drafts ready -> output/followup_tracker.csv")
     print(f"  {zip_info['unique_people']:,} different people from {zip_info['visits']:,} visits -> output/unique_people_by_zip.csv")
     print(f"  Open output/summary.html to review everything on one page.")
 
