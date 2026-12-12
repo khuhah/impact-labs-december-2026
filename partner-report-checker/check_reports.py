@@ -485,6 +485,43 @@ th{{background:#f5f6f7;font-weight:600}}
         f.write(doc)
 
 
+# ---------------------------------------------------------------- one upload
+
+REQUIRED = ["report_id", "partner_id", "report_kind", "total_households", "total_individuals",
+            *AGE_COLS, "veterans", *ETH_COLS]
+
+
+def check_upload(a):
+    """Check a single partner's uploaded CSV the moment it arrives."""
+    d = lambda f: os.path.join(a.data, f)
+    rows = read_csv(a.upload)
+    missing_cols = [c for c in REQUIRED if c not in (rows[0].keys() if rows else [])]
+    if missing_cols:
+        sys.exit(f"This file is missing columns: {', '.join(missing_cols)}. "
+                 "Ask the partner to use the monthly report template.")
+    for r in rows:
+        r.setdefault("source", "CSV upload")
+    by_zip = read_csv(a.upload_zip) if a.upload_zip else []
+    partners = {p["partner_id"]: p for p in read_csv(d(a.partners))}
+    zips = read_csv(d(a.zips))
+    service = {z["zip"] for z in zips if z.get("in_mcfb_service_area", "yes") == "yes"}
+    expected = read_csv(d(a.expected))
+    flags = check_reports(rows, by_zip, expected, partners, service, a.month, a.due)
+    os.makedirs(a.out, exist_ok=True)
+    out = os.path.join(a.out, "upload_check.csv")
+    write_csv(out, flags, ["severity", "report_id", "partner_id", "partner_type", "source", "check",
+                           "reason", "suggested_fix", "staff_decision"])
+    ids = ", ".join(sorted({r["report_id"] for r in rows}))
+    if not flags:
+        print(f"{ids}: no problems found. Ready for staff to accept.")
+        return
+    print(f"{ids}: {len(flags)} thing(s) for staff to look at (saved to {out}):")
+    for f in flags:
+        print(f"  [{f['severity'][2:]}] {f['check']}: {f['reason']}")
+        if f["suggested_fix"]:
+            print(f"      Suggested: {f['suggested_fix']}")
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -499,7 +536,11 @@ def main():
     ap.add_argument("--visits", default="p4a_visits_deidentified.csv")
     ap.add_argument("--partners", default="shared_partners.csv")
     ap.add_argument("--zips", default="shared_zip_codes.csv")
+    ap.add_argument("--upload", help="check one partner's uploaded report CSV on its own")
+    ap.add_argument("--upload-zip", help="that partner's people-by-ZIP CSV, if they sent one")
     a = ap.parse_args()
+    if a.upload:
+        return check_upload(a)
 
     d = lambda f: os.path.join(a.data, f)
     reports = read_csv(d(a.reports))

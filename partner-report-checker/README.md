@@ -49,6 +49,16 @@ python3 check_reports.py --data path/to/december --month 2026-12 --due 2027-01-0
   --expected expected_reports.csv --visits visits.csv
 ```
 
+### Check one partner's upload as it arrives
+
+If a partner uploads their report as a CSV (same columns as the monthly template), check it on its own right away:
+
+```
+python3 check_reports.py --upload samples/upload_P-014_nov.csv --upload-zip samples/upload_P-014_nov_by_zip.csv
+```
+
+It prints each problem in plain words and saves `output/upload_check.csv`. Staff decide whether to accept it or go back to the partner. The `samples/` folder has a report with a typo and a clean one to try.
+
 Staff who use Claude can also open this folder in Claude and ask: "Run the partner report checker on this month's exports and walk me through the flags."
 
 ## What's real and what's faked

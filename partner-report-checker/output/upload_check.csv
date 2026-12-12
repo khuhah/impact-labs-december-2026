@@ -1,0 +1,2 @@
+severity,report_id,partner_id,partner_type,source,check,reason,suggested_fix,staff_decision
+2 Check with partner,R30101,P-001,Church pantry,Airtable form,No ZIP breakdown,"Form report has no people-by-ZIP rows, so this partner is missing from the Houston ZIP file.",Ask the partner for people by ZIP.,

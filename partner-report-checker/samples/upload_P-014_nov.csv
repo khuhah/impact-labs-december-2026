@@ -1,0 +1,2 @@
+report_id,partner_id,reporting_month,fiscal_year,report_kind,date_of_distribution,source,submitted_on,total_households,total_individuals,age_0_17,age_18_64,age_65_plus,veterans,eth_black,eth_hispanic,eth_white,eth_asian,eth_other,pct_food_from_mcfb,meals_served
+R30113,P-014,2026-11,FY27,Pantry,,Airtable form,2026-12-03,540,189400,648,860,386,21,501,735,604,23,31,60,
